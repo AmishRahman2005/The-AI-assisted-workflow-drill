@@ -35,6 +35,14 @@ LICENSE
 .gitignore
 ```
 
+## Installation
+
+```bash
+git clone https://github.com/AmishRahman2005/frontend-ai-capstone.git
+
+cd frontend-ai-capstone
+```
+
 ## Future Scope
 
 This repository will be used for future frontend AI engineering assignments.

@@ -36,3 +36,15 @@ When running `npm run build`, the strict TypeScript compiler flagged the `test` 
 
 ### Fix
 The import was changed from `import { defineConfig } from 'vite'` to `import { defineConfig } from 'vitest/config'`. This correctly extends Vite's configuration types with Vitest properties, enabling strict type checking to pass. Unused imports in `App.tsx` and `SettingsForm.test.tsx` were also cleaned up to comply with oxlint rules.
+
+## AI Mistake 2: Missing Tailwind CSS v4 class-based dark mode custom variant mapping
+
+### Discovery
+During verification of the theme toggle interaction, clicking the theme selector button successfully appended the `.dark` class to the `<html>` element. However, the UI container background and text colors failed to update. The page remained styled in light mode.
+
+### Fix
+Tailwind CSS v4 is "CSS-first" and does not enable class-based dark mode out of the box (unlike previous versions controlled by a `tailwind.config.js` property). The variant must be explicitly declared in the main CSS stylesheet. I added the custom variant mapping inside `src/index.css`:
+```css
+@custom-variant dark (&:where(.dark, .dark *));
+```
+This enabled the `.dark` selector correctly, resolving the theme switching error.
